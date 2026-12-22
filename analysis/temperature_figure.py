@@ -63,15 +63,14 @@ def panel_a(ax):
                         path_effects=S.halo(1.2))
     ax.set_xticks(x + 0.1)
     ax.set_xticklabels([e["name"] for e in el])
-    ax.tick_params(axis="x", length=0)
+    ax.tick_params(axis="x", length=0, pad=12, labelrotation=22)
     ax.set_xlim(-0.5, 2.75)
     ax.set_ylim(-0.35, 2.0)
     ax.set_yticks([0, 0.5, 1.0, 1.5])
     ax.set_ylabel("Elasticity of fire-loss rate (K$^{-1}$)")
     h, l = ax.get_legend_handles_labels()
     order = [l.index(s) for s in ("Frequency part", "Severity part", "Total (95% interval)")] +         [k for k, s in enumerate(l) if s.startswith("Process")]
-    ax.legend([h[k] for k in order], [l[k] for k in order], loc="upper center", ncol=2, fontsize=5.6,
-              handlelength=1.6, labelspacing=0.35, columnspacing=0.8, borderaxespad=0.1)
+    ax.legend([h[k] for k in order], [l[k] for k in order], loc="lower center", bbox_to_anchor=(0.5, 1.04), ncol=2, fontsize=5.2, handlelength=1.4, labelspacing=0.3, columnspacing=0.6, borderaxespad=0.1)
     return el
 
 
@@ -100,7 +99,7 @@ def panel_b(ax):
     ax.set_ylim(0, 5.2)
     ax.set_ylabel("Annual loss (% of canopy)")
     ax.set_xlabel("Year")
-    ax.legend(loc="upper left", fontsize=5.6, handlelength=2.4, labelspacing=0.35, borderaxespad=0.1)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.04), ncol=2, fontsize=5.2, handlelength=1.8, labelspacing=0.3, columnspacing=0.7, borderaxespad=0.1)
 
 
 def saturating():
@@ -142,11 +141,11 @@ def panel_c(ax):
                                           "ceiling B": "Ceiling B (warmer analogue)"}[kind], **st)
     ax.set_xticks(range(len(cats)))
     ax.set_xticklabels([c for _, c in cats], fontsize=5.8)
-    ax.tick_params(axis="x", length=0)
+    ax.tick_params(axis="x", length=0, pad=12, labelrotation=22)
     ax.set_xlim(-0.5, len(cats) - 0.5)
     ax.set_ylim(50, 102)
     ax.set_ylabel("CoaR$_{0.95}$ (% of contracted cooling)")
-    ax.legend(loc="upper left", fontsize=5.6, handletextpad=0.3, labelspacing=0.35, borderaxespad=0.1)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.05), ncol=1, fontsize=5.2, handletextpad=0.3, labelspacing=0.3, borderaxespad=0.1)
     return r
 
 
